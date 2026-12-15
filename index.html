@@ -82,13 +82,25 @@
           text-align: center;
         "
       >
-        <img
-          src="./jnlr-logo.svg"
-          alt="JurisNova Law Review"
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 120 120"
           width="74"
           height="74"
+          role="img"
+          aria-label="JurisNova Law Review"
           style="margin-bottom: 18px"
-        />
+        >
+          <rect x="2" y="2" width="116" height="116" rx="4" fill="#09182E" />
+          <rect x="7" y="7" width="106" height="106" rx="2" fill="none" stroke="#C8A24A" stroke-width="2" />
+          <rect x="13" y="13" width="94" height="94" fill="none" stroke="#C8A24A" stroke-width="0.85" stroke-opacity="0.7" />
+          <line x1="60" y1="21" x2="60" y2="33" stroke="#C8A24A" stroke-width="1.4" />
+          <circle cx="60" cy="21" r="2.2" fill="#E2C77E" />
+          <line x1="36" y1="27" x2="84" y2="27" stroke="#C8A24A" stroke-width="1.3" />
+          <text x="60" y="77" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="44" font-weight="700" letter-spacing="3">JN</text>
+          <line x1="28" y1="87" x2="92" y2="87" stroke="#C8A24A" stroke-width="1" stroke-opacity="0.8" />
+          <text x="60" y="99" text-anchor="middle" fill="#E2C77E" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" letter-spacing="3.5">LAW REVIEW</text>
+        </svg>
         <div
           style="
             font-size: 24px;
@@ -127,11 +139,10 @@
           "
         >
           <div style="font-weight: 600; color: #f6e3a8; margin-bottom: 6px">
-            The website application script did not finish loading.
+            Loading JurisNova Law Review...
           </div>
           <div id="jnlr-boot-error" style="font-size: 12px; color: #cbd5e1; margin-bottom: 12px">
-            Build the application with <code style="color: #e2c77e">npm run build</code> and start
-            the Node 22+ server with <code style="color: #e2c77e">npm start</code>.
+            If the page does not open automatically, click below to open the compiled site or reload.
           </div>
           <button
             type="button"
@@ -154,11 +165,31 @@
     <script>
       (function () {
         var bootErr = '';
+        window.__jnlrRedirectToBuiltSite = function () {
+          if (window.__JNLR_MOUNTED__) return;
+          var path = window.location.pathname || '/';
+          if (!/\/docs(\/|$)/.test(path)) {
+            var base = path.replace(/\/index\.html$/i, '/');
+            if (!base.endsWith('/')) base += '/';
+            window.location.replace(
+              base + 'docs/' + (window.location.search || '') + (window.location.hash || '')
+            );
+          }
+        };
         window.addEventListener('error', function (e) {
           if (!window.__JNLR_MOUNTED__ && e && e.message) {
             bootErr = String(e.message);
           }
         });
+        window.setTimeout(function () {
+          if (
+            !window.__JNLR_MOUNTED__ &&
+            /\.github\.io$/i.test(window.location.hostname || '') &&
+            !/\/docs(\/|$)/.test(window.location.pathname || '')
+          ) {
+            window.__jnlrRedirectToBuiltSite();
+          }
+        }, 1200);
         window.setTimeout(function () {
           if (!window.__JNLR_MOUNTED__) {
             var box = document.getElementById('jnlr-boot-fallback');
@@ -171,6 +202,10 @@
         }, 5000);
       })();
     </script>
-    <script type="module" src="/src/main.tsx"></script>
+    <script
+      type="module"
+      src="/src/main.tsx"
+      onerror="window.__jnlrRedirectToBuiltSite && window.__jnlrRedirectToBuiltSite()"
+    ></script>
   </body>
 </html>

@@ -13,19 +13,27 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
       {
-        name: 'write-spa-fallback-files',
+        name: 'write-spa-fallback-and-docs-mirror',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
           const distDir = path.resolve(ROOT_DIR, 'dist');
+          const docsDir = path.resolve(ROOT_DIR, 'docs');
           if (fs.existsSync(distDir)) {
             fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
             const builtIndex = path.join(distDir, 'index.html');
             if (fs.existsSync(builtIndex)) {
               fs.copyFileSync(builtIndex, path.join(distDir, '404.html'));
             }
+            // Mirror compiled site into docs/ so GitHub Pages works directly from main/ or main/docs
+            fs.rmSync(docsDir, { recursive: true, force: true });
+            fs.cpSync(distDir, docsDir, {
+              recursive: true,
+              force: true,
+              filter: (src) => !path.basename(src).startsWith('Screenshot_'),
+            });
           }
         },
       },
