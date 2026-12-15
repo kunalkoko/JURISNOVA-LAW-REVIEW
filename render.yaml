@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: jurisnova-law-review
+    runtime: node
+    plan: free
+    buildCommand: npm install --legacy-peer-deps && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.20.0"
+      - key: NODE_ENV
+        value: production
+      - key: OWNER_EMAIL
+        value: kunal2005singhh@gmail.com

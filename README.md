@@ -26,15 +26,25 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-## Production Build & Deployment
+## Run Directly / Public Deployment
 
-Deploy on any Node 22+ host (Cloud Run, Render, Railway, VPS):
+Because JurisNova Law Review includes both the React frontend and the Express + SQLite backend (`/api/*`, authentication, manuscript uploads, Founder Control Panel, and Editorial Board sync), deploy it on any Node 22+ host so everyone on the internet can access all features live:
+
+### 1. One-Click Deploy from GitHub (Render)
+
+1. Push this repository to your GitHub account.
+2. In [Render](https://render.com), click **New → Blueprint** and connect your repository.
+3. Render automatically reads `render.yaml`, builds the app with Node 22, and publishes your live public URL.
+
+### 2. Manual Build & Start (Cloud Run, Railway, VPS, or Local)
 
 ```bash
 npm install --legacy-peer-deps
 npm run build
-NODE_ENV=production npm start
+npm start
 ```
+
+`npm start` automatically serves the compiled production build (`dist/`) together with the full backend API on `PORT` (defaults to `3000`).
 
 ### Environment Variables
 

@@ -24,7 +24,11 @@ function resolveServerPort(): number {
 async function startServer() {
   const app = express();
   const PORT = resolveServerPort();
-  const isProduction = process.env.NODE_ENV === 'production';
+  const distDir = path.resolve(process.cwd(), 'dist');
+  const hasBuiltDist = fs.existsSync(path.join(distDir, 'index.html'));
+  const isProduction =
+    process.env.NODE_ENV === 'production' ||
+    (process.env.NODE_ENV !== 'development' && hasBuiltDist);
 
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '2mb' }));
@@ -46,7 +50,6 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(process.cwd(), 'dist');
     const distAssetsDir = path.join(distDir, 'assets');
     if (fs.existsSync(distAssetsDir)) {
       app.use(
